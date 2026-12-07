@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Аня Гатс — композитор, аранжировщик, саунд-дизайнер</title>
+  <meta name="description" content="Аня Гатс — композитор, аранжировщик и саунд-дизайнер. Музыка для кино, театра, анимации и игр. Портфолио: Pentagramon (Московская консерватория), аранжировки, motilök.">
+  <meta name="theme-color" content="#FAFAF7">
+
+  <link rel="canonical" href="https://anyagats.ru/">
+
+  <!-- Превью ссылки в Telegram, VK, WhatsApp и т. д. Картинка: img/og.jpg (1200×630) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Аня Гатс">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://anyagats.ru/">
+  <meta property="og:title" content="Аня Гатс — композитор, аранжировщик, саунд-дизайнер">
+  <meta property="og:description" content="Музыка для кино, театра, анимации и игр. Слушайте портфолио онлайн.">
+  <meta property="og:image" content="https://anyagats.ru/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#works">Перейти к портфолио</a>
+
+  <!-- ============ ВЕРХНЯЯ ПАНЕЛЬ ============ -->
+  <header class="bar">
+    <a class="bar__brand" href="#top">Аня Гатс</a>
+    <span class="bar__role">Композитор / Аранжировщик / Саунд-дизайнер</span>
+    <nav class="bar__nav" aria-label="Разделы">
+      <a href="#works">Портфолио</a>
+      <a href="#about">Обо мне</a>
+      <a href="#contact">Контакт</a>
+    </nav>
+    <span class="bar__clock"><i class="bar__dot"></i>МСК <time id="clock">--:--</time></span>
+    <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+  </header>
+
+  <div class="menu" id="menu">
+    <nav class="menu__nav" aria-label="Меню">
+      <a href="#works"><span>01</span>Портфолио</a>
+      <a href="#about"><span>02</span>Обо мне</a>
+      <a href="#contact"><span>03</span>Контакт</a>
+    </nav>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ ШАПКА ============ -->
+    <section class="hero" aria-label="Аня Гатс">
+      <div class="hero__meta">
+        <span class="label">( Портфолио · 2026 )</span>
+        <span class="label hero__meta-mid">Музыка для кино, театра, анимации и игр</span>
+        <button class="sound-toggle label" type="button" aria-pressed="false">
+          <i class="sound-toggle__dot"></i>Звук струн: <b>выкл</b>
+        </button>
+      </div>
+
+      <div class="hero__stage">
+        <!-- ФОТО В ШАПКЕ: положите файл img/photos/hero.jpg — он появится сам.
+             Лучше вертикальное, от 1200 px по высоте. Пока файла нет, блок скрыт. -->
+        <figure class="hero__photo photo-slot">
+          <img src="img/photos/hero.jpg" alt="Аня Гатс" fetchpriority="high"
+               onerror="this.parentNode.classList.add('is-empty')">
+        </figure>
+
+        <h1 class="hero__name">
+          <span class="nl"><span class="nl__in">Аня</span><i class="bl"></i></span>
+          <span class="nl"><span class="nl__in">Гатс</span><i class="bl"></i></span>
+        </h1>
+        <canvas class="hero__strings" aria-hidden="true"></canvas>
+        <p class="hero__hint label" aria-hidden="true">
+          <span class="hint-fine">↕ Проведите курсором по линейкам нотного стана</span>
+          <span class="hint-touch">Коснитесь линеек нотного стана</span>
+        </p>
+      </div>
+
+      <div class="hero__bottom">
+        <p class="hero__lead" data-split>Музыка, которая не&nbsp;звучит фоном,&nbsp;— а&nbsp;становится <em>героем</em> вашей истории.</p>
+        <div class="hero__cta">
+          <a class="hero__scroll label" href="#works">Листайте ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ПОРТФОЛИО — лента листается вбок отдельно от страницы ============
+         Карточки проектов собираются из js/projects.js -->
+    <section class="works" id="works" aria-label="Портфолио">
+      <div class="works__head">
+        <span class="label">[ 01 ] Портфолио</span>
+        <span class="label works__hint">Листайте вбок свайпом или стрелками</span>
+        <div class="works__nav">
+          <span class="label works__counter" aria-live="polite"><b>01</b> / <span id="works-total">08</span></span>
+          <button class="works__arrow" type="button" aria-label="Предыдущий проект">←</button>
+          <button class="works__arrow" type="button" aria-label="Следующий проект">→</button>
+        </div>
+      </div>
+      <div class="works__viewport" tabindex="0" aria-label="Проекты — лента прокручивается вбок">
+        <div class="works__track" id="projects"></div>
+      </div>
+      <div class="works__progress" aria-hidden="true"><i></i></div>
+      <noscript><p class="works__noscript">Чтобы слушать треки, включите JavaScript.</p></noscript>
+    </section>
+
+    <!-- ============ ОБО МНЕ ============ -->
+    <section class="sec about" id="about">
+      <header class="sec-head">
+        <span class="label">[ 02 ] Обо мне</span>
+      </header>
+      <div class="about__body">
+        <p class="about__text scrub">Больше 8&nbsp;лет пишу музыку для спектаклей, мюзиклов, мультфильмов и&nbsp;ключевых моментов жизни. Погружаюсь в&nbsp;идею проекта, чтобы найти звук, который точно передаст её&nbsp;суть.</p>
+        <p class="about__sub fade">Особый интерес&nbsp;— музыка для кино, документальных фильмов и&nbsp;спектаклей в&nbsp;жанрах современной классики и&nbsp;кинематографического эмбиента. В&nbsp;основе работы&nbsp;— сочетание глубоких теоретических знаний и&nbsp;художественного слуха.</p>
+      </div>
+
+      <div class="about__row">
+        <!-- ФОТО «ОБО МНЕ»: положите файл img/photos/about.jpg (вертикальное 4:5) -->
+        <figure class="about__photo photo-slot fade">
+          <img src="img/photos/about.jpg" alt="Аня Гатс за работой" loading="lazy"
+               onerror="this.parentNode.classList.add('is-empty')">
+        </figure>
+        <div class="skills">
+          <h3 class="label skills__head">Что я делаю</h3>
+          <ol class="svc">
+            <li class="svc__row">
+              <span class="svc__num label">01</span>
+              <div>
+                <h4 class="svc__title">Музыка для визуальных проектов</h4>
+                <ul class="svc__items"><li>Кино и сериалы</li><li>Спектакли и мюзиклы</li><li>Анимация</li><li>Видеоигры</li><li>Реклама</li><li>Подкасты и медиа</li></ul>
+              </div>
+            </li>
+            <li class="svc__row">
+              <span class="svc__num label">02</span>
+              <div>
+                <h4 class="svc__title">Аранжировка и&nbsp;оркестровка</h4>
+                <ul class="svc__items"><li>Симфонический оркестр</li><li>Камерный ансамбль</li><li>Хор</li><li>Поп-группа</li><li>Электронная аранжировка</li><li>Партитуры и их оформление</li></ul>
+              </div>
+            </li>
+            <li class="svc__row">
+              <span class="svc__num label">03</span>
+              <div>
+                <h4 class="svc__title">Саунд-дизайн</h4>
+                <ul class="svc__items"><li>Фоли-запись</li><li>Атмосфера и эмбиент</li><li>Звуки интерфейса</li><li>Соник-брендинг</li></ul>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ЖАНРЫ ============ -->
+    <section class="genres" aria-label="Жанры">
+      <div class="genres__head label">[ 03 ] Жанры</div>
+      <div class="marquee" data-dir="1">
+        <div class="marquee__track"><div class="marquee__group">
+          <span>Неоклассика</span><span><em>Эмбиент</em></span><span>Синтвейв</span><span><em>Классика</em></span><span>Лоу-фай</span><span><em>Джаз</em></span><span>Пост-рок</span><span><em>Фэнтези</em></span><span>Киберпанк</span><span><em>Нео-соул</em></span><span>Индастриал</span><span><em>Лаунж</em></span>
+        </div></div>
+      </div>
+      <div class="marquee marquee--outline" data-dir="-1">
+        <div class="marquee__track"><div class="marquee__group">
+          <span>Электро-поп</span><span>Электро-хаус</span><span>Хип-хоп</span><span>Ретро-фанк</span><span>Инди</span><span>Рок</span><span>Тек-хаус</span><span>Драм-н-бейс</span><span>Трип-хоп</span><span>Фолк</span><span>Шансон</span>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ============ КОНТАКТ ============ -->
+    <section class="sec contact" id="contact">
+      <header class="sec-head">
+        <span class="label">[ 04 ] Контакт</span>
+        <h2 class="contact__title" data-split>Есть идея? Давайте найдём для неё <em>звук</em>.</h2>
+      </header>
+      <ul class="contact__links">
+        <li><a href="https://t.me/anyagats" target="_blank" rel="noopener">
+          <span class="roll"><span data-text="Telegram">Telegram</span></span>
+          <span class="contact__handle label">@anyagats</span><span class="arr" aria-hidden="true">↗</span>
+        </a></li>
+        <li><a href="https://www.instagram.com/anyagats/" target="_blank" rel="noopener">
+          <span class="roll"><span data-text="Instagram*">Instagram*</span></span>
+          <span class="contact__handle label">@anyagats</span><span class="arr" aria-hidden="true">↗</span>
+        </a></li>
+        <!-- Адрес почты собирается скриптом из перевёрнутой строки data-m — так его не видят сборщики спама -->
+        <li><a class="js-mail" href="#contact" data-m="moc.liamg@6071airogirg">
+          <span class="roll"><span data-text="Email">Email</span></span>
+          <span class="contact__handle label js-mail-text"></span><span class="arr" aria-hidden="true">↗</span>
+        </a></li>
+      </ul>
+      <p class="contact__note">* Instagram принадлежит компании Meta, признанной в&nbsp;России экстремистской организацией; её&nbsp;деятельность в&nbsp;РФ запрещена.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__row label">
+      <span>© 2026 Аня Гатс</span>
+      <a href="#top" class="foot__top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============ ПЛЕЕР ============ -->
+  <div class="player" id="player" aria-label="Плеер">
+    <div class="player__ctrl">
+      <button class="pbtn pbtn--prev" type="button" aria-label="Предыдущий трек">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.5h1.5v9H2zM10.5 1.5v9L4 6z" fill="currentColor"/></svg>
+      </button>
+      <button class="pbtn pbtn--main" type="button" aria-label="Пауза">
+        <svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.8 6z" fill="currentColor"/></svg>
+        <svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 1.4h2.6v9.2H2.4zM7 1.4h2.6v9.2H7z" fill="currentColor"/></svg>
+      </button>
+      <button class="pbtn pbtn--next" type="button" aria-label="Следующий трек">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8.5 1.5H10v9H8.5zM1.5 1.5v9L8 6z" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <div class="player__info">
+      <span class="player__title">—</span>
+      <span class="player__cat label">—</span>
+    </div>
+    <div class="player__bar" role="slider" aria-label="Перемотка" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+      <canvas></canvas>
+    </div>
+    <span class="player__time label"><span class="t-cur">0:00</span> / <span class="t-dur">0:00</span></span>
+    <canvas class="player__scope" aria-hidden="true"></canvas>
+    <button class="pbtn pbtn--close" type="button" aria-label="Закрыть плеер">
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.4"/></svg>
+    </button>
+  </div>
+
+  <div class="toast label" role="status" aria-live="polite"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <script src="js/projects.js"></script>
+  <script src="js/peaks.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
