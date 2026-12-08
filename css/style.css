@@ -482,7 +482,7 @@ em {
   overflow: hidden;
 }
 .genres__head { padding: 0 var(--m) clamp(28px, 4vw, 64px); color: rgba(250, 250, 247, .55); }
-.marquee { overflow: hidden; white-space: nowrap; -webkit-user-select: none; user-select: none; }
+.marquee { overflow: hidden; white-space: nowrap; -webkit-user-select: none; user-select: none; touch-action: pan-y; }
 .marquee__track { display: inline-flex; will-change: transform; }
 .marquee__group { display: inline-flex; flex: none; }
 .marquee__group > span {
@@ -628,10 +628,14 @@ body.has-player .foot { padding-bottom: 96px; }
   :root { --bar-h: 52px; }
 
   .hero__meta-mid { display: none; }
-  .hero__meta > :first-child { grid-column: 1 / 7; }
   .sound-toggle { grid-column: 7 / 13; }
   .hero__stage { padding-block: 32px 44px; }
   .nl { display: block; }
+  /* на телефоне без струн: только «АНЯ ГАТС» в две строки по правому краю */
+  .hero__name { align-self: flex-end; text-align: right; }
+  .hero__strings, .hero__hint, .sound-toggle { display: none; }
+  .hero__meta > :first-child { grid-column: 1 / -1; }
+  .grain { display: none; }
   .hero__photo { position: relative; top: auto; bottom: auto; right: auto; width: 62%; aspect-ratio: 4 / 5; margin: 0 0 -18vw auto; order: -1; }
   .hero__lead, .hero__cta { grid-column: 1 / -1; }
   .hero__cta { justify-self: stretch; justify-content: space-between; margin-top: 24px; }

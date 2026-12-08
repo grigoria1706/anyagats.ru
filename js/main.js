@@ -216,6 +216,8 @@
     }
 
     function layout() {
+      // на телефоне струн нет — только имя (так быстрее)
+      if (isMobile()) { if (cv.width) { cv.width = cv.height = 0; } list = []; return; }
       const r = stage.getBoundingClientRect();
       dpr = DPR();
       W = r.width; H = r.height;
@@ -333,7 +335,7 @@
 
     function loop(now) {
       requestAnimationFrame(loop);
-      if (visible) { step(); draw(now); }
+      if (visible && list.length) { step(); draw(now); }
     }
     if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
 
@@ -821,6 +823,28 @@
     const mio = new IntersectionObserver(es => es.forEach(e => { const q = marquees.find(q => q.m === e.target); if (q) q.vis = e.isIntersecting; }));
     marquees.forEach(q => mio.observe(q.m));
   }
+  // на телефоне строки жанров можно двигать пальцем
+  marquees.forEach(q => {
+    q.fling = 0; q.touch = false;
+    let sx = 0, sy = 0, lx = 0, lt = 0, horiz = null;
+    q.m.addEventListener('touchstart', e => {
+      const t = e.touches[0];
+      sx = lx = t.clientX; sy = t.clientY; lt = performance.now(); horiz = null; q.fling = 0;
+    }, { passive: true });
+    q.m.addEventListener('touchmove', e => {
+      const t = e.touches[0];
+      if (horiz === null && Math.hypot(t.clientX - sx, t.clientY - sy) > 6) horiz = Math.abs(t.clientX - sx) > Math.abs(t.clientY - sy);
+      if (!horiz) return;
+      q.touch = true;
+      const now = performance.now(), dx = t.clientX - lx;
+      q.x += dx;
+      q.fling = lerp(q.fling, dx / Math.max(1, now - lt), .6);
+      lx = t.clientX; lt = now;
+    }, { passive: true });
+    const end = () => { q.touch = false; };
+    q.m.addEventListener('touchend', end, { passive: true });
+    q.m.addEventListener('touchcancel', end, { passive: true });
+  });
 
   // почта собирается из перевёрнутой строки — в HTML адреса нет
   $$('.js-mail').forEach(a => {
@@ -841,11 +865,15 @@
     // верхняя панель прячется при прокрутке вниз и возвращается при прокрутке вверх
     if (dy > 6 && scrollY > innerHeight * .5 && !menu.classList.contains('is-open')) body.classList.add('bar-hide');
     else if (dy < -6 || scrollY < 40) body.classList.remove('bar-hide');
-    if (!RM) marquees.forEach(q => {
+    marquees.forEach(q => {
       if (!q.vis || !q.gw) return;
-      q.x -= q.dir * scrollDir * (.06 + Math.min(2.4, Math.abs(vel) * .06)) * dt;
-      if (q.x <= -q.gw) q.x += q.gw;
-      if (q.x > 0) q.x -= q.gw;
+      // при «уменьшении движения» строки едут только от прокрутки и пальца
+      if (!q.touch) {
+        q.x -= q.dir * scrollDir * ((RM ? 0 : .06) + Math.min(2.4, Math.abs(vel) * .06)) * dt;
+        if (q.fling) { q.x += q.fling * dt; q.fling *= Math.pow(.995, dt); if (Math.abs(q.fling) < .01) q.fling = 0; }
+      }
+      while (q.x <= -q.gw) q.x += q.gw;
+      while (q.x > 0) q.x -= q.gw;
       q.track.style.transform = `translate3d(${q.x.toFixed(2)}px,0,0)`;
     });
     Works.update();
